@@ -1,34 +1,71 @@
-import { Tabs } from 'expo-router';
-import { Text } from 'react-native';
+import { Tabs } from "expo-router";
+import { Platform } from "react-native";
+import { colors } from "@/src/theme";
 
-export default function TabLayout() {
+const isIOS = Platform.OS === "ios";
+
+export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: {
-          backgroundColor: '#FFFFFF',
+          backgroundColor: colors.surface,
+          borderTopColor: colors.border,
           borderTopWidth: 0.5,
-          borderTopColor: '#E0E0E0',
-          paddingBottom: 8,
+          height: isIOS ? 80 : 60,
+          paddingBottom: isIOS ? 24 : 8,
           paddingTop: 8,
-          height: 60,
         },
-        tabBarActiveTintColor: '#1A1A1A',
-        tabBarInactiveTintColor: '#999',
-        tabBarLabelStyle: { fontSize: 10, fontWeight: '600' },
+        tabBarLabelStyle: {
+          fontSize: 10,
+          fontWeight: "600",
+        },
       }}
     >
-      <Tabs.Screen name="index"
-        options={{ title: 'Home', tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>⊞</Text> }} />
-      <Tabs.Screen name="transactions"
-        options={{ title: 'Txns', tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>⇄</Text> }} />
-      <Tabs.Screen name="advisor"
-        options={{ title: 'Advisor', tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>◎</Text> }} />
-      <Tabs.Screen name="insights"
-        options={{ title: 'Insights', tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>◇</Text> }} />
-      <Tabs.Screen name="profile"
-        options={{ title: 'You', tabBarIcon: ({ color }) => <Text style={{ fontSize: 18, color }}>○</Text> }} />
+      <Tabs.Screen
+        name="index"
+        options={{ title: "Home", tabBarIcon: ({ color }) => <TabIcon icon="⊞" color={color} /> }}
+      />
+      <Tabs.Screen
+        name="transactions"
+        options={{ title: "Txns", tabBarIcon: ({ color }) => <TabIcon icon="⟺" color={color} /> }}
+      />
+      <Tabs.Screen
+        name="advisor"
+        options={{ title: "Advisor", tabBarIcon: ({ color }) => <TabIcon icon="◉" color={color} /> }}
+      />
+      <Tabs.Screen
+        name="insights"
+        options={{ title: "Insights", tabBarIcon: ({ color }) => <TabIcon icon="◈" color={color} /> }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{ title: "You", tabBarIcon: ({ color }) => <TabIcon icon="◎" color={color} /> }}
+      />
+      <Tabs.Screen
+        name="budgets"
+        options={{ href: null }}
+      />
+      <Tabs.Screen
+        name="goals"
+        options={{ href: null }}
+      />
+      <Tabs.Screen
+        name="categories"
+        options={{ href: null }}
+      />
+      <Tabs.Screen
+        name="add-transaction"
+        options={{ href: null }}
+      />
     </Tabs>
   );
+}
+
+import { Text, View } from "react-native";
+function TabIcon({ icon, color }: { icon: string; color: string }) {
+  return <Text style={{ fontSize: 20, color }}>{icon}</Text>;
 }

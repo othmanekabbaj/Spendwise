@@ -1,21 +1,39 @@
-import { create } from 'zustand';
+import { create } from "zustand";
 
-interface User {
-    id: string;
-    email: string;
-    name: string;
+export interface User {
+  id: string;
+  email: string;
+  first_name: string;
+  last_name: string;
+  city: string;
+  country: string;
+  display_name?: string;
+  currency: string;
+  locale: string;
 }
 
 interface AuthState {
-    user: User | null;
-    token: string | null;
-    setUser: (user: User, token: string) => void;
-    logout: () => void;
+  user: User | null;
+  accessToken: string | null;
+  refreshToken: string | null;
+
+  // Actions
+  setAuth: (user: User, accessToken: string, refreshToken: string) => void;
+  setAccessToken: (token: string) => void;
+  clearAuth: () => void;
 }
 
 export const useAuthStore = create<AuthState>((set) => ({
-    user: null,
-    token: null,
-    setUser: (user, token) => set({ user, token }),
-    logout: () => set({ user: null, token: null }),
+  user: null,
+  accessToken: null,
+  refreshToken: null,
+
+  setAuth: (user, accessToken, refreshToken) =>
+    set({ user, accessToken, refreshToken }),
+
+  setAccessToken: (token) =>
+    set({ accessToken: token }),
+
+  clearAuth: () =>
+    set({ user: null, accessToken: null, refreshToken: null }),
 }));

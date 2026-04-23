@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+venv/
+.venv/
+env/
+.env/
+__pycache__/
+*.pyc
+
+# Firebase / Sensitive
+*.json
+!app.json
+!package.json
+!tsconfig.json
+!pyrightconfig.json
+firebase-service-account.json
+
+# Expo / Mobile
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+.metro-health-check*
+/mobile/ios
+/mobile/android
+
+# Debug / Temp
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+test_out.txt
+verify_users.py
+
+# macOS
+.DS_Store
+
+# Local env files
+.env*.local
+mobile/.env
+backend/.env
+
+# TypeScript
+*.tsbuildinfo
